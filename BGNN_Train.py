@@ -2,6 +2,7 @@ import numpy as np
 import random
 import torch
 import math
+from collections import defaultdict
 from BGNN_global_value import *
 # from scipy.io import savemat
 from BGNN_generate_channel import *
@@ -204,6 +205,83 @@ def build_fixed_val_batches(
             torch.cuda.set_rng_state_all(rng_cuda)
 
 
+def build_independent_val_dataset(
+    num_samples,
+    num_ant_per_chain,
+    user_range,
+    rf_range,
+    use_random_graph,
+    num_user,
+    num_ant,
+    num_rf,
+    num_cl,
+    num_ray,
+    seed,
+):
+    """
+    文献式验证集：在训练开始前一次性生成 num_samples 个独立样本（与训练 mini-batch 无关），
+    每个样本随机 (K, N_RF)（若 use_random_graph）并由 channel_generate 独立采样信道 H；存 CPU。
+    返回 list[(H_cpu, nrf), ...]，H 形状 [1, K, N_ant]（complex128）。
+    """
+    rng_py = random.getstate()
+    rng_np = np.random.get_state()
+    rng_torch = torch.get_rng_state()
+    rng_cuda = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+    try:
+        random.seed(seed)
+        np.random.seed(int(seed) & 0xFFFFFFFF)
+        torch.manual_seed(seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(seed)
+        out = []
+        for _ in range(int(num_samples)):
+            if use_random_graph:
+                nu, na, nrf = sample_random_graph_config(num_ant_per_chain, user_range, rf_range)
+            else:
+                nu, na, nrf = num_user, num_ant, num_rf
+            h = channel_generate(1, nu, na, num_cl=num_cl, num_ray=num_ray).cpu()
+            out.append((h, int(nrf)))
+        return out
+    finally:
+        random.setstate(rng_py)
+        np.random.set_state(rng_np)
+        torch.set_rng_state(rng_torch)
+        if rng_cuda is not None:
+            torch.cuda.set_rng_state_all(rng_cuda)
+
+
+def _evaluate_independent_val_dataset_at_snr(DNN, val_dataset, val_snr_db, eval_microbatch=32):
+    """
+    在给定固定验证集上计算单个验证 SNR（dB）下的平均系统和速率 U_Val（对所有样本等权平均）。
+    按 (K, N_ant, nrf) 分组再 micro-batch 前向，避免 5000 次单样本循环过慢。
+    """
+    DNN.eval()
+    P_pow_val = float(10.0 ** (val_snr_db / 10.0))
+    groups = defaultdict(list)
+    for h_cpu, nrf in val_dataset:
+        nu, na = int(h_cpu.shape[1]), int(h_cpu.shape[2])
+        groups[(nu, na, int(nrf))].append(h_cpu)
+    total_sum = 0.0
+    total_cnt = 0
+    mb = max(1, int(eval_microbatch))
+    with torch.no_grad():
+        for (_nu, _na, nrf), lst in groups.items():
+            cat = torch.cat(lst, dim=0)
+            B = int(cat.shape[0])
+            for s in range(0, B, mb):
+                chunk = cat[s : s + mb].to(device=device_num)
+                chunk_float = torch.cat([chunk.real, chunk.imag], dim=2)
+                f0 = F_init_generate(chunk_float, nrf)
+                F, V, _, _ = DNN.forward(chunk_float, f0, nrf, P_pow=P_pow_val)
+                sr = Sum_rate(chunk, F, V)
+                total_sum += float(sr.sum().detach().cpu())
+                total_cnt += int(sr.shape[0])
+    DNN.train()
+    if total_cnt <= 0:
+        return torch.tensor(0.0, dtype=torch.float64)
+    return torch.tensor(total_sum / total_cnt, dtype=torch.float64)
+
+
 def _validate_bgnn_at_snr(
     DNN, num_val_batches, batch_size, val_snr_db, num_ant_per_chain, user_range, rf_range,
     use_random_graph, num_user, num_ant, num_rf, num_cl, num_ray
@@ -299,11 +377,13 @@ def Update(
     val_snr_db=None,
     val_snr_db_list=None,
     num_val_batches=40,
-    val_use_fixed_batches=True,
+    val_use_fixed_batches=False,
     val_seed=42,
     val_refresh_every_epochs=None,
     val_checkpoint_metric="fixed",
     val_report_unbiased_batches=0,
+    val_num_independent_samples=None,
+    val_eval_microbatch=32,
     val_metric_ema_decay=0.0,
     train_snr_sampling_mode="batch",
     train_graph_sampling_mode="batch",
@@ -321,15 +401,20 @@ def Update(
       若设为 train_snr_sampling_mode='epoch'，则每个 epoch 只采样一次 SNR，该 epoch 内各 batch 共用同一 P_pow，曲线平滑得多。
     - train_graph_sampling_mode：随机图时 'batch' 每个 mini-batch 重新采样 (K, RF)；'epoch' 则每个 epoch 固定一组 (K, RF)，
       降低同一 epoch 内因图规模跳变带来的和速率抖动（但每个 epoch 见到的图规模多样性下降）。
-    - train_rate_ema_decay：对「epoch 平均训练 sum rate」做跨 epoch 的指数平滑（0 关闭），便于看趋势。
+    - train_rate_ema_decay：对「epoch 平均训练 sum rate」做跨 epoch 的指数平滑（0 关闭），仅影响打印。
     - val_snr_db：单个验证 SNR（dB）；仅当 val_snr_db_list 为 None 时生效，默认与 SNR 相同。
     - val_snr_db_list：多个验证 SNR（dB），如 [-10, -5, 0, 5]；若提供则忽略 val_snr_db。
       每个 SNR 各跑 num_val_batches；打印各点均值；选 best 的指标由 val_checkpoint_metric 决定。
-    - val_use_fixed_batches：True 时用固定验证信道池（见 val_refresh_every_epochs），曲线平滑；False 时每 epoch 重采样（无偏但方差大）。
+    - val_use_fixed_batches：默认 False，每 epoch 验证重新蒙特卡洛采样信道（对期望和速率无偏，方差随 num_val_batches 增大而减小）。
+      True 时用固定池（曲线平滑，选模可能对有限样本有偏）；与 val_checkpoint_metric 配合使用。
     - val_refresh_every_epochs：若为正整数且 val_use_fixed_batches，则每隔该 epoch 数用新种子重建验证池，减轻「长期盯着同一有限样本」带来的选模偏差。
     - val_checkpoint_metric：'fixed' 使用固定池上的均值做 best/早停（低方差、可能有有限样本偏差）；'unbiased' 每 epoch 完全重采样 num_val_batches
       次估计期望性能再做 best/早停（更接近无偏、曲线更抖）。亦可固定池仅作监控，另设 val_report_unbiased_batches 打印无偏估计。
     - val_report_unbiased_batches：>0 且选模为 fixed 时，每个 epoch 额外用这么多 batch/SNR 做一次无偏估计并打印（不参与选模，除非 val_checkpoint_metric='unbiased'）。
+    - val_num_independent_samples：若为正整数（如 5000），则训练开始前生成固定数量的独立验证样本（随机图规模 + 信道），与训练数据流隔离；
+      每个 epoch 在该集合上计算各 SNR 的平均系统和速率 U_Val，并以「各 SNR 均值的算术平均」与历史 U_Best 比较保存模型（文献常用流程）。
+      为 None 时不启用，仍走 num_val_batches 的蒙特卡洛验证逻辑。
+    - val_eval_microbatch：独立验证集评估时，同拓扑样本拼 batch 的上限，用于加速前向。
     - val_metric_ema_decay：位于 [0,1)。为 0 时选 best/早停使用原始 epoch 验证均值；例如 0.85 时对验证均值做 EMA。
     - early_stop_patience：正整数时启用早停；None 表示不早停。
     验证集与训练使用相同的图规模分布；验证更好时保存 best_val 权重。
@@ -364,6 +449,32 @@ def Update(
     else:
         snr_ckpt_tag = "%g" % float(SNR)
 
+    paper_val_dataset = None
+    val_N_tag = ""
+    if val_num_independent_samples is not None and int(val_num_independent_samples) > 0:
+        ns = int(val_num_independent_samples)
+        paper_val_dataset = build_independent_val_dataset(
+            ns,
+            num_ant_per_chain,
+            user_range if use_random_graph else (num_user, num_user),
+            rf_range if use_random_graph else (num_rf, num_rf),
+            use_random_graph,
+            num_user,
+            num_ant,
+            num_rf,
+            num_cl,
+            num_ray,
+            int(val_seed),
+        )
+        val_N_tag = "Nval%d_" % ns
+        print(
+            "Validation (paper-style): %d independent (topology, H) samples built once (seed=%s); "
+            "each epoch U_Val = mean sum-rate on this set (disjoint from training batches). eval_microbatch=%d."
+            % (ns, val_seed, int(val_eval_microbatch))
+        )
+
+    ckpt_snr_part = val_N_tag + snr_ckpt_tag.replace(".", "p")
+
     use_early_stop = (
         early_stop_patience is not None
         and int(early_stop_patience) > 0
@@ -380,7 +491,9 @@ def Update(
         raise ValueError("val_checkpoint_metric must be 'fixed' or 'unbiased'")
 
     val_batches = None
-    if val_use_fixed_batches:
+    if paper_val_dataset is not None:
+        pass
+    elif val_use_fixed_batches:
         val_batches = build_fixed_val_batches(
             num_val_batches,
             batch_size,
@@ -404,7 +517,7 @@ def Update(
             "Validation: fixed %d batches (seed=%s), shared across epochs & SNR; checkpoint_metric=%s.%s"
             % (num_val_batches, val_seed, ckpt_metric, extra)
         )
-    else:
+    elif not (val_num_independent_samples is not None and int(val_num_independent_samples) > 0):
         print(
             "Validation: resampling each epoch (unbiased MC; high variance). checkpoint_metric=%s."
             % ckpt_metric
@@ -441,7 +554,8 @@ def Update(
     for ne in np.arange(0, num_Epoch):
         print("Epoch number:", ne)
         if (
-            val_use_fixed_batches
+            paper_val_dataset is None
+            and val_use_fixed_batches
             and val_refresh_every_epochs is not None
             and int(val_refresh_every_epochs) > 0
             and ne > 0
@@ -517,7 +631,6 @@ def Update(
 
         scheduler.step()
         rate_epoch = torch.mean(Rate_all[ne, :])
-        rate_std = torch.std(Rate_all[ne, :], unbiased=False)
         if train_r_ema_decay > 0:
             re = float(rate_epoch.detach().cpu())
             if train_rate_ema_val is None:
@@ -528,24 +641,42 @@ def Update(
                     + (1.0 - train_r_ema_decay) * re
                 )
             print(
-                "Train Sum Rate (epoch mean): %s  (batch std over minibatches: %.6f)  EMA(%.4f): %.6f"
+                "Train Sum Rate (epoch mean): %s  EMA(%.4f): %.6f"
                 % (
                     rate_epoch.cpu().detach().numpy(),
-                    float(rate_std.detach().cpu()),
                     train_r_ema_decay,
                     train_rate_ema_val,
                 )
             )
         else:
-            print(
-                "Train Sum Rate (epoch mean): %s  (batch std over minibatches: %.6f)"
-                % (rate_epoch.cpu().detach().numpy(), float(rate_std.detach().cpu()))
-            )
+            print("Train Sum Rate (epoch mean):", rate_epoch.cpu().detach().numpy())
 
         ur_low = user_range if use_random_graph else (num_user, num_user)
         rf_low = rf_range if use_random_graph else (num_rf, num_rf)
 
-        if val_use_fixed_batches and val_batches is not None:
+        if paper_val_dataset is not None:
+            per_paper = [
+                _evaluate_independent_val_dataset_at_snr(
+                    DNN,
+                    paper_val_dataset,
+                    float(s_db),
+                    int(val_eval_microbatch),
+                )
+                for s_db in val_snr_list
+            ]
+            val_per_paper = torch.stack(per_paper)
+            val_mean_paper = val_per_paper.mean()
+            for i, s_db in enumerate(val_snr_list):
+                print(
+                    "Validation U_Val @ SNR %g dB (mean over %d samples): %s"
+                    % (s_db, len(paper_val_dataset), val_per_paper[i].numpy())
+                )
+            print(
+                "Validation U_Val (mean over SNR points, used for U_Best / save):",
+                val_mean_paper.numpy(),
+            )
+            val_scalar = val_mean_paper.item()
+        elif val_use_fixed_batches and val_batches is not None:
             val_mean_fixed, val_per_fixed = _validate_bgnn(
                 DNN,
                 num_val_batches,
@@ -571,59 +702,66 @@ def Update(
         else:
             val_mean_fixed, val_per_fixed = None, None
 
-        if ckpt_metric == "unbiased":
-            val_mean_sel, val_per_sel = _validate_bgnn(
-                DNN,
-                num_val_batches,
-                batch_size,
-                val_snr_list,
-                num_ant_per_chain,
-                ur_low,
-                rf_low,
-                use_random_graph,
-                num_user,
-                num_ant,
-                num_rf,
-                num_cl,
-                num_ray,
-                val_batches=None,
-            )
-            for i, s_db in enumerate(val_snr_list):
-                print(
-                    "Validation [unbiased MC, used for ckpt] SNR %g dB mean Sum Rate: %s"
-                    % (s_db, val_per_sel[i].numpy())
+        if paper_val_dataset is None:
+            if ckpt_metric == "unbiased":
+                val_mean_sel, val_per_sel = _validate_bgnn(
+                    DNN,
+                    num_val_batches,
+                    batch_size,
+                    val_snr_list,
+                    num_ant_per_chain,
+                    ur_low,
+                    rf_low,
+                    use_random_graph,
+                    num_user,
+                    num_ant,
+                    num_rf,
+                    num_cl,
+                    num_ray,
+                    val_batches=None,
                 )
-            print(
-                "Validation [unbiased MC] mean over SNR (raw, used for best ckpt):",
-                val_mean_sel.numpy(),
-            )
-            val_scalar = val_mean_sel.item()
-        elif val_use_fixed_batches and val_batches is not None:
-            val_scalar = val_mean_fixed.item()
-        else:
-            val_mean_sel, val_per_sel = _validate_bgnn(
-                DNN,
-                num_val_batches,
-                batch_size,
-                val_snr_list,
-                num_ant_per_chain,
-                ur_low,
-                rf_low,
-                use_random_graph,
-                num_user,
-                num_ant,
-                num_rf,
-                num_cl,
-                num_ray,
-                val_batches=None,
-            )
-            for i, s_db in enumerate(val_snr_list):
-                print("Validation SNR %g dB mean Sum Rate: %s" % (s_db, val_per_sel[i].numpy()))
-            print("Validation mean over SNR points (raw):", val_mean_sel.numpy())
-            val_scalar = val_mean_sel.item()
+                for i, s_db in enumerate(val_snr_list):
+                    print(
+                        "Validation [unbiased MC, used for ckpt] SNR %g dB mean Sum Rate: %s"
+                        % (s_db, val_per_sel[i].numpy())
+                    )
+                print(
+                    "Validation [unbiased MC] mean over SNR (raw, used for best ckpt):",
+                    val_mean_sel.numpy(),
+                )
+                val_scalar = val_mean_sel.item()
+            elif val_use_fixed_batches and val_batches is not None:
+                val_scalar = val_mean_fixed.item()
+            else:
+                val_mean_sel, val_per_sel = _validate_bgnn(
+                    DNN,
+                    num_val_batches,
+                    batch_size,
+                    val_snr_list,
+                    num_ant_per_chain,
+                    ur_low,
+                    rf_low,
+                    use_random_graph,
+                    num_user,
+                    num_ant,
+                    num_rf,
+                    num_cl,
+                    num_ray,
+                    val_batches=None,
+                )
+                for i, s_db in enumerate(val_snr_list):
+                    print("Validation SNR %g dB mean Sum Rate: %s" % (s_db, val_per_sel[i].numpy()))
+                print("Validation mean over SNR points (raw):", val_mean_sel.numpy())
+                val_scalar = val_mean_sel.item()
 
         rep_n = int(val_report_unbiased_batches)
-        if ckpt_metric == "fixed" and rep_n > 0 and val_use_fixed_batches and val_batches is not None:
+        if (
+            paper_val_dataset is None
+            and ckpt_metric == "fixed"
+            and rep_n > 0
+            and val_use_fixed_batches
+            and val_batches is not None
+        ):
             val_mean_rep, _ = _validate_bgnn(
                 DNN,
                 rep_n,
@@ -651,7 +789,7 @@ def Update(
                 val_ema = ema_decay * val_ema + (1.0 - ema_decay) * val_scalar
             metric_for_selection = val_ema
             print(
-                "Validation EMA (decay=%.4f, used for best ckpt / early stop if enabled): %.6f"
+                "Validation EMA (decay=%.4f, used for U_Best / early stop if enabled): %.6f"
                 % (ema_decay, val_ema)
             )
         else:
@@ -664,7 +802,7 @@ def Update(
                 DNN.state_dict(),
                 dir
                 + "/best_val_Without_BN_BGNN_MLP_numAntennaPerChain_%d_numM_%d_numIter_%d_SNR_%s_dB.pth"
-                % (num_ant_per_chain, num_ant_per_chain, num_iter, snr_ckpt_tag.replace(".", "p")),
+                % (num_ant_per_chain, num_ant_per_chain, num_iter, ckpt_snr_part),
             )
             if ema_decay > 0:
                 print(
@@ -672,13 +810,13 @@ def Update(
                     % (best_metric, val_scalar)
                 )
             else:
-                print("Saved new best validation checkpoint (raw mean=%.6f)" % val_scalar)
+                print("Saved new best U_Best checkpoint (U_Val=%.6f)" % val_scalar)
 
         torch.save(
             DNN.state_dict(),
             dir
             + "/Without_BN_BGNN_MLP_Opt_Simple_numAntennaPerChain_%d_numM_%d_numIter_%d_User_%d_RFChain_%d_SNR_%s_dB.pth"
-            % (num_ant_per_chain, num_ant_per_chain, num_iter, ref_user, ref_rf, snr_ckpt_tag.replace(".", "p")),
+            % (num_ant_per_chain, num_ant_per_chain, num_iter, ref_user, ref_rf, ckpt_snr_part),
         )
         torch.cuda.empty_cache()
 

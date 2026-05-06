@@ -23,14 +23,18 @@ device_num = device_num_get()
 RUN_TAG = 'Baseline'
 USER_RANGE = (2, 8)
 RF_RANGE = (3, 8)
-# 每个验证 SNR 上使用的 mini-batch 数；增大可降低验证估计方差，每 epoch 验证耗时近似线性增加
+# 每个验证 SNR 上使用的 mini-batch 数（仅在不使用文献式独立验证集时用于每 epoch MC）
 NUM_VAL_BATCHES = 100
-# 固定验证 batch：曲线稳，但长期可能偏向有限样本；可配合 VAL_REFRESH_EVERY_EPOCHS 定期换新池
-VAL_USE_FIXED_BATCHES = True
+# 文献式验证：训练前一次性生成 N 个独立 (拓扑, H) 样本，与训练 batch 无关；每 epoch 算 U_Val，U_Val≥U_Best 则存盘。设为 None 关闭
+VAL_NUM_INDEPENDENT_SAMPLES = 5000
+# 独立验证集评估时同拓扑拼 batch 大小（加速）
+VAL_EVAL_MICROBATCH = 32
+# False：每 epoch 验证重新采样信道（蒙特卡洛）。True：固定池（与 VAL_NUM_INDEPENDENT_SAMPLES 二选一优先用后者）
+VAL_USE_FIXED_BATCHES = False
 VAL_SEED = 42
-# 例如 10：每 10 个 epoch 用新种子重建固定验证池，减轻「盯死一批信道」的选模偏差
+# 仅当 VAL_USE_FIXED_BATCHES=True 时生效：每若干 epoch 换新池
 VAL_REFRESH_EVERY_EPOCHS = None
-# 'fixed'：选 best/早停看固定池指标；'unbiased'：每 epoch 完全重采样（无偏、方差大）
+# 仅当固定池开启时影响选模：'fixed' 用池内指标；'unbiased' 每 epoch 另跑全量重采样做 best/早停
 VAL_CHECKPOINT_METRIC = 'fixed'
 # >0 且 CHECKPOINT_METRIC 为 fixed 时，额外打印一次无偏蒙特卡洛均值（不参与选模），便于对照
 VAL_REPORT_UNBIASED_BATCHES = 0
@@ -52,8 +56,8 @@ SNR_DB_RANGE = (-10, 10)
 TRAIN_SNR_SAMPLING_MODE = 'epoch'
 # 随机图：'batch' 每步抽 K、RF；'epoch' 每个 epoch 固定一组 K、RF（降低当 epoch 内抖动，但削弱单 epoch 内规模多样性）
 TRAIN_GRAPH_SAMPLING_MODE = 'batch'
-# 对 epoch 平均训练 sum rate 做跨 epoch EMA（0 关闭）；便于观察趋势，不改变优化过程
-TRAIN_RATE_EMA_DECAY = 0.88
+# 对 epoch 平均训练 sum rate 做跨 epoch EMA（0 关闭）；仅影响打印
+TRAIN_RATE_EMA_DECAY = 0.0
 P_pow = 10**(SNR/10)
 num_cl, num_ray,  = 5, 2
 
@@ -96,6 +100,8 @@ loss_all = Update(
     snr_db_range=SNR_DB_RANGE,
     val_snr_db_list=VAL_SNR_DB_LIST,
     num_val_batches=NUM_VAL_BATCHES,
+    val_num_independent_samples=VAL_NUM_INDEPENDENT_SAMPLES,
+    val_eval_microbatch=VAL_EVAL_MICROBATCH,
     val_use_fixed_batches=VAL_USE_FIXED_BATCHES,
     val_seed=VAL_SEED,
     val_refresh_every_epochs=VAL_REFRESH_EVERY_EPOCHS,

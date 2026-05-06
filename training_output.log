@@ -1,3 +1,835 @@
 nohup: ignoring input
+Validation (paper-style): 5000 independent (topology, H) samples built once (seed=42); each epoch U_Val = mean sum-rate on this set (disjoint from training batches). eval_microbatch=32.
+Train SNR sampling: epoch (epoch = one SNR per epoch when using snr_db_range).
+Train random graph sampling: batch (epoch = one (K, RF, N) per epoch).
 Epoch number: 0
-The Sum Rate in this Epoch is : 5.284407
+Train Sum Rate (epoch mean): 6.780737
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.3606999748346573
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 2.9666843916054493
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.4566313284963925
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 8.722376500941595
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 12.556661928557634
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.212610824887146
+Saved new best U_Best checkpoint (U_Val=6.212611)
+Epoch number: 1
+Train Sum Rate (epoch mean): 4.3404617
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.3587273336448484
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 2.9783753104833726
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.509111772073861
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 8.85693178700507
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 12.837324290117607
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.308094098664952
+Saved new best U_Best checkpoint (U_Val=6.308094)
+Epoch number: 2
+Train Sum Rate (epoch mean): 5.1825757
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.4533489456915216
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.0871711570965736
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.553654003505462
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 8.789256112708289
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 12.623130471221893
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.301312138044747
+Epoch number: 3
+Train Sum Rate (epoch mean): 10.599017
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.1682741379464099
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 2.6552225201843744
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.0759093750068285
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 8.310926133725596
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 12.089803530249593
+Validation U_Val (mean over SNR points, used for U_Best / save): 5.86002713942256
+Epoch number: 4
+Train Sum Rate (epoch mean): 11.259996
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.4157701641828373
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.0543455573403446
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.568571773938488
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 8.97217860953238
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.2723688297149
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.45664698694179
+Saved new best U_Best checkpoint (U_Val=6.456647)
+Epoch number: 5
+Train Sum Rate (epoch mean): 2.0358748
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.5376422198379156
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.118566574370613
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.366094203959984
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 8.34759591006724
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 12.96182141972251
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.266344065591651
+Epoch number: 6
+Train Sum Rate (epoch mean): 7.909871
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.4405007141189845
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.09548605977758
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.639383280377104
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.085995368316965
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.337331762891434
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.519739437096414
+Saved new best U_Best checkpoint (U_Val=6.519739)
+Epoch number: 7
+Train Sum Rate (epoch mean): 2.5111413
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.5356630256565156
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.153621043620605
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.515336213730393
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 8.71774588425794
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.263314296603365
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.437136092773764
+Epoch number: 8
+Train Sum Rate (epoch mean): 2.787246
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.489919526965306
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.0675143214788876
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.367055092490481
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 8.46425958496973
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 12.9434724468447
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.2664441945498215
+Epoch number: 9
+Train Sum Rate (epoch mean): 5.3828173
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.52641568182962
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.2243332452314117
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.782056672767812
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.224124071464
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.513250320657109
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.654035998389991
+Saved new best U_Best checkpoint (U_Val=6.654036)
+Epoch number: 10
+Train Sum Rate (epoch mean): 6.5089073
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.501824457410881
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.220528247317153
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.850752636654784
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.358896914210975
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.568862741039714
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.700172999326701
+Saved new best U_Best checkpoint (U_Val=6.700173)
+Epoch number: 11
+Train Sum Rate (epoch mean): 2.9201403
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6448548141855777
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.356332938487721
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.849481237022558
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.164418225288118
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.54565575035727
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.71214859306825
+Saved new best U_Best checkpoint (U_Val=6.712149)
+Epoch number: 12
+Train Sum Rate (epoch mean): 7.228297
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.5468208545794315
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.3078968770762978
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.985469667770121
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.567370477659487
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.874301587452635
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.856371892907594
+Saved new best U_Best checkpoint (U_Val=6.856372)
+Epoch number: 13
+Train Sum Rate (epoch mean): 3.7806504
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6531181031382363
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.415136883227762
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.0004854710906885
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.435581264132159
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.834068076122064
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.867677959542182
+Saved new best U_Best checkpoint (U_Val=6.867678)
+Epoch number: 14
+Train Sum Rate (epoch mean): 2.5440416
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6879639794938077
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.424658460388749
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.9294635557693685
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.270336626442248
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.714205400240584
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.805325604466953
+Epoch number: 15
+Train Sum Rate (epoch mean): 10.046468
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.4854436447204473
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.187462115102313
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.793575529310587
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.327532289864871
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.572282403255723
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.673259196450789
+Epoch number: 16
+Train Sum Rate (epoch mean): 12.535278
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.478257330949113
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.1531824480228736
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.69077113398689
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.144371203259535
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.724761207316039
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.6382686647068905
+Epoch number: 17
+Train Sum Rate (epoch mean): 10.933678
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.5303961986223966
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.280485285335362
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.944091179391641
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.55226166303047
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.83418472681513
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.828283810639
+Epoch number: 18
+Train Sum Rate (epoch mean): 1.8708336
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6788817819079538
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.3236479017440854
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.575659171931068
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 8.758049427085231
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.104665451867396
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.688180746907148
+Epoch number: 19
+Train Sum Rate (epoch mean): 13.033766
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.5494878788715265
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.2945666797294564
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.923801784659584
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.488693676668182
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.000988350691637
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.851507674124077
+Epoch number: 20
+Train Sum Rate (epoch mean): 3.8230321
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6344883130425854
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4194791784087624
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.072483826270319
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.640687339813347
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.245487039611382
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.002525139429278
+Saved new best U_Best checkpoint (U_Val=7.002525)
+Epoch number: 21
+Train Sum Rate (epoch mean): 1.9670899
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6716694531324963
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.3588616749568647
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.754771025323421
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.008077680770574
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.996947622538517
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.758065491344375
+Epoch number: 22
+Train Sum Rate (epoch mean): 5.062355
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6301862337531716
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4388334114472627
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.14831524943585
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.744066418298683
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.185767905364072
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.029433843659808
+Saved new best U_Best checkpoint (U_Val=7.029434)
+Epoch number: 23
+Train Sum Rate (epoch mean): 10.00886
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6169240663129696
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4299312778566238
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.162538462411882
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.815708656288807
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.294049332982194
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.063830359170495
+Saved new best U_Best checkpoint (U_Val=7.063830)
+Epoch number: 24
+Train Sum Rate (epoch mean): 8.988338
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.5381679519824858
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.339773367950687
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.12067923672726
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.824353492865088
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.992380641283798
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.963070938161863
+Epoch number: 25
+Train Sum Rate (epoch mean): 5.546382
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.586080993940269
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.3927117697059743
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.131474090174259
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.784004173921662
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.019391201878602
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.982732445924154
+Epoch number: 26
+Train Sum Rate (epoch mean): 1.5583066
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.661228642091927
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.326893317335006
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.701363818023116
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 8.921840863484041
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.70838078985592
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.663941486158002
+Epoch number: 27
+Train Sum Rate (epoch mean): 3.5822096
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6795562597041247
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.487752918032323
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.165773642398478
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.75284661465417
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.26983146973903
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.071152180905625
+Saved new best U_Best checkpoint (U_Val=7.071152)
+Epoch number: 28
+Train Sum Rate (epoch mean): 5.145895
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6589304983313538
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4959938306702623
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.248914518033853
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.891027050012044
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.223805729723626
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.103734325354227
+Saved new best U_Best checkpoint (U_Val=7.103734)
+Epoch number: 29
+Train Sum Rate (epoch mean): 6.452759
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6361770176435237
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4799228339277963
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.259626229032066
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.926090288672247
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.201132506641338
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.100589775183394
+Epoch number: 30
+Train Sum Rate (epoch mean): 2.6424842
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7469215952384318
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.541297402369621
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.127400382817952
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.56260926124411
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.101416292218921
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.015928986777807
+Epoch number: 31
+Train Sum Rate (epoch mean): 6.6134977
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6344441115169641
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.471631381246157
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.242134697999901
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.918131457820623
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.288158002605819
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.110899930237894
+Saved new best U_Best checkpoint (U_Val=7.110900)
+Epoch number: 32
+Train Sum Rate (epoch mean): 6.3631577
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6342877596972556
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.482548106206372
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.278843520110547
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.981055455819241
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.288631322950051
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.133073232956693
+Saved new best U_Best checkpoint (U_Val=7.133073)
+Epoch number: 33
+Train Sum Rate (epoch mean): 13.896401
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.5230733621820083
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.283862040101637
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.984849570798145
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.60213932222718
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.051212597171531
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.889027378496101
+Epoch number: 34
+Train Sum Rate (epoch mean): 8.883845
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6139094388465243
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.45427208240023
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.253039573922477
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.969375806894394
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.417630128474
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.141645406107526
+Saved new best U_Best checkpoint (U_Val=7.141645)
+Epoch number: 35
+Train Sum Rate (epoch mean): 2.0145152
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.745549158662455
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4839946523255625
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.939386021152151
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.2033287330903
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.937818880533971
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.862015489152888
+Epoch number: 36
+Train Sum Rate (epoch mean): 3.2425137
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.708024769438852
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4997167456175884
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.1076264261003885
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.566417371314827
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.082979939288776
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.992953050352087
+Epoch number: 37
+Train Sum Rate (epoch mean): 1.8871707
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7707135595897423
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.502503679520912
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.932444200005891
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.16869328989689
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.964270939417954
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.867725133686278
+Epoch number: 38
+Train Sum Rate (epoch mean): 1.9596268
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7804419635294315
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.515451821362431
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.941733545591503
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.16916149858652
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.93759441128505
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.868876648070987
+Epoch number: 39
+Train Sum Rate (epoch mean): 9.039082
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6217161559693676
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4789484242391038
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.304435993409672
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.021867409970007
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.324519225757657
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.150297441869162
+Saved new best U_Best checkpoint (U_Val=7.150297)
+Epoch number: 40
+Train Sum Rate (epoch mean): 1.9641724
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7822383409216782
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.502057854832885
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.893718082123445
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.086088753063173
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.741133405083039
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.8010472872048435
+Epoch number: 41
+Train Sum Rate (epoch mean): 5.7565827
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6620747832275795
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5270441976833253
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.322706972127925
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.010088109230749
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.382245229735503
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.1808318584010165
+Saved new best U_Best checkpoint (U_Val=7.180832)
+Epoch number: 42
+Train Sum Rate (epoch mean): 13.448748
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6188654226789054
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4098468457251556
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.080759709715211
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.641464999114278
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.276531527495818
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.005493700945872
+Epoch number: 43
+Train Sum Rate (epoch mean): 4.37733
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.704470654234309
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.544066722048536
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.258397686659548
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.870241117172808
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.483489791519105
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.172133194326863
+Epoch number: 44
+Train Sum Rate (epoch mean): 10.901819
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.591565162898479
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4334779169403316
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.253940505723291
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.985449041643939
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.386221522691113
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.130130829979431
+Epoch number: 45
+Train Sum Rate (epoch mean): 13.702986
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.5869844056921114
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.421851657558481
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.229241249350828
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.955504997726026
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.522934974784425
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.143303457022374
+Epoch number: 46
+Train Sum Rate (epoch mean): 5.428053
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.678256091060621
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.541911760797614
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.325799781234662
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.99959201717603
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.50496122705653
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.210104175465091
+Saved new best U_Best checkpoint (U_Val=7.210104)
+Epoch number: 47
+Train Sum Rate (epoch mean): 4.652681
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7103766156343583
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5736257043474753
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.333462957306021
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.973709299805966
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.527924163817259
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.2238197481822155
+Saved new best U_Best checkpoint (U_Val=7.223820)
+Epoch number: 48
+Train Sum Rate (epoch mean): 1.9300445
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.795410831227268
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.513268127593676
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 5.8992954716489
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.062848197648668
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 13.780580590742314
+Validation U_Val (mean over SNR points, used for U_Best / save): 6.810280643772165
+Epoch number: 49
+Train Sum Rate (epoch mean): 11.882077
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6006402229091474
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4581426079376754
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.305076936618092
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.072252228606487
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.463756583668443
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.179973715947969
+Epoch number: 50
+Train Sum Rate (epoch mean): 12.251878
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6418576076600522
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.499825498847696
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.307782147144994
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.027227329875956
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.657328120512725
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.226804140808284
+Saved new best U_Best checkpoint (U_Val=7.226804)
+Epoch number: 51
+Train Sum Rate (epoch mean): 9.234589
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6280480930220083
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4961548986206887
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.337736444645966
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.08789314067925
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.520732441059483
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.214113003605479
+Epoch number: 52
+Train Sum Rate (epoch mean): 10.165592
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.606270185587147
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4714176190053534
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.328003473962931
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.108208940408456
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.482565506382935
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.1992931450693645
+Epoch number: 53
+Train Sum Rate (epoch mean): 11.955323
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6167718800819089
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4734520783301233
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.303255831508067
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.063426709718534
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.541057977051421
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.199592895338012
+Epoch number: 54
+Train Sum Rate (epoch mean): 4.8623123
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6952669091208117
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5624118116276184
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.343612097309471
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.03562356284364
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.478198920911312
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.223022660362571
+Epoch number: 55
+Train Sum Rate (epoch mean): 11.341896
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6294017297801051
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5013174142398302
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.351517820227548
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.126168304298119
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.473032903687699
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.216287634446661
+Epoch number: 56
+Train Sum Rate (epoch mean): 2.388484
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7786116085879424
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.549008002256998
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.052726540894674
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.430768287179117
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.209152267834906
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.004053341350728
+Epoch number: 57
+Train Sum Rate (epoch mean): 8.795215
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.65456370902146
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.530975579393172
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.371916646695508
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.132586778747905
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.310791003757107
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.20016674352303
+Epoch number: 58
+Train Sum Rate (epoch mean): 4.365489
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7011779620936784
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.57526744452967
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.368563108014066
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.080591694101596
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.408385039143843
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.22679704957657
+Epoch number: 59
+Train Sum Rate (epoch mean): 9.416458
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6597493872346163
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.535763192013866
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.372627021318622
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.139482773171213
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.38242977723093
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.21801043019385
+Epoch number: 60
+Train Sum Rate (epoch mean): 10.889874
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6641884213527436
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5395174708201034
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.3745889693865765
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.149083947716838
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.471067212403941
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.239689204336041
+Saved new best U_Best checkpoint (U_Val=7.239689)
+Epoch number: 61
+Train Sum Rate (epoch mean): 2.2717025
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7824064679259055
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.570132309524978
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.1118820044296385
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.5529047961579
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.291596676875951
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.061784450982875
+Epoch number: 62
+Train Sum Rate (epoch mean): 6.3227973
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.688705487029186
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5743863838748884
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.403158482136057
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.14255569277257
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.183973662870162
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.198555941736572
+Epoch number: 63
+Train Sum Rate (epoch mean): 5.038299
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7215455970549207
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.6010354860499656
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.391265845282348
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.09043110695632
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.382168603762423
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.2372893278211965
+Epoch number: 64
+Train Sum Rate (epoch mean): 10.308113
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6586263109146087
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5397468450830494
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.384621071259671
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.167303964183155
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.30766168302698
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.2115919748934925
+Epoch number: 65
+Train Sum Rate (epoch mean): 8.82032
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.662870628790468
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5461086858927238
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.396336577689166
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.168819574323553
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.236148456377714
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.202056784614726
+Epoch number: 66
+Train Sum Rate (epoch mean): 14.410345
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.642190690567873
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5125313442388513
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.341986356266207
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.085236127642597
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.708369310565445
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.258062765856195
+Saved new best U_Best checkpoint (U_Val=7.258063)
+Epoch number: 67
+Train Sum Rate (epoch mean): 11.8333435
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.611298898500233
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.473828451228585
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.325987332862504
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.113731034531522
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.64866065319945
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.2347012740644585
+Epoch number: 68
+Train Sum Rate (epoch mean): 6.6502843
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6376497700380859
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5132014537870053
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.367441585857948
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.145988403723072
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.67605983169577
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.268068209020376
+Saved new best U_Best checkpoint (U_Val=7.268068)
+Epoch number: 69
+Train Sum Rate (epoch mean): 7.290247
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6456477249345385
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.527587690117937
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.385870697715745
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.153144753827707
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.626740107873394
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.2677981948938655
+Epoch number: 70
+Train Sum Rate (epoch mean): 8.0453415
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.641094568060386
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.525515752321155
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.390811401225798
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.16923398112912
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.62322284008844
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.26997570856498
+Saved new best U_Best checkpoint (U_Val=7.269976)
+Epoch number: 71
+Train Sum Rate (epoch mean): 14.215
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6307022715724637
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.50338694935748
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.353937301985456
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.116810215966934
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.737612584179859
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.268489864612439
+Epoch number: 72
+Train Sum Rate (epoch mean): 14.351997
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6183139172701568
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4841168850797724
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.330286136299956
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.104295792297219
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.74105304673606
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.255613155536634
+Epoch number: 73
+Train Sum Rate (epoch mean): 6.0264626
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.667363200613287
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.550654869863458
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.387074916631333
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.10973868415377
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.780816964620962
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.299129727176561
+Saved new best U_Best checkpoint (U_Val=7.299130)
+Epoch number: 74
+Train Sum Rate (epoch mean): 3.834053
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7309377279783202
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.597585428261751
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.3366409851443155
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.925716003068963
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.691885606100625
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.256553150110795
+Epoch number: 75
+Train Sum Rate (epoch mean): 13.044381
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6266535721123891
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.503028105739131
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.368639801396014
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.155015032386043
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.692828377054774
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.26923297773767
+Epoch number: 76
+Train Sum Rate (epoch mean): 10.852626
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6278649685860183
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.4994728413652707
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.355038244873254
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.132380887782187
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.741612314719896
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.271273851465326
+Epoch number: 77
+Train Sum Rate (epoch mean): 4.2132277
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7170073582300522
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5872058264995843
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.347086126112666
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 9.990014323830401
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.73535165941287
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.2753330588171155
+Epoch number: 78
+Train Sum Rate (epoch mean): 7.975963
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6521886949913231
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.537864684413142
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.3998347570488265
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.166941217450148
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.734249945309799
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.298215859842648
+Epoch number: 79
+Train Sum Rate (epoch mean): 5.2091155
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6968144380386696
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5841540725013066
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.405023079622347
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.122921155254126
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.764295707602296
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.314641690603748
+Saved new best U_Best checkpoint (U_Val=7.314642)
+Epoch number: 80
+Train Sum Rate (epoch mean): 4.3185596
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7147254457141716
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.59717153125567
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.387388128268253
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.066306197792573
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.742008357048494
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.301519932015833
+Epoch number: 81
+Train Sum Rate (epoch mean): 5.394599
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6983911908646765
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.585934566707089
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.411140899707645
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.125683530280444
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.735218591596745
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.31127375583132
+Epoch number: 82
+Train Sum Rate (epoch mean): 13.619537
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6694072699960958
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5552660139473686
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.403667804332223
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.161608716397655
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.762988444130183
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.310587649760706
+Epoch number: 83
+Train Sum Rate (epoch mean): 9.09418
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6330083921949214
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5112942785352534
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.378050881121563
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.165837611426472
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.660454599641572
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.269729152583956
+Epoch number: 84
+Train Sum Rate (epoch mean): 8.07326
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6445803366218734
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5257438750355212
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.383808535118789
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.153352918847412
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.660311195972914
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.273559372319302
+Epoch number: 85
+Train Sum Rate (epoch mean): 8.857868
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6469360391142487
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.531043275107906
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.394581437588832
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.173102903667358
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.683603053359908
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.285853341767651
+Epoch number: 86
+Train Sum Rate (epoch mean): 4.5587687
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6822448597984272
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5701228941261602
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.410667246354884
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.152341880420025
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.753145836282087
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.313704543396317
+Epoch number: 87
+Train Sum Rate (epoch mean): 1.7074287
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7164542712989366
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5966149764811894
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.38843822262853
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.073328554096978
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.77143833262206
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.309254871425539
+Epoch number: 88
+Train Sum Rate (epoch mean): 5.1975527
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7082711829939758
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5920415775724375
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.40017398277911
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.106678377542677
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.775477278194039
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.316528479816448
+Saved new best U_Best checkpoint (U_Val=7.316528)
+Epoch number: 89
+Train Sum Rate (epoch mean): 2.8663251
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7266731957987356
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.603825272481654
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.380633674172859
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.04471651716252
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.761532886469078
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.30347630921697
+Epoch number: 90
+Train Sum Rate (epoch mean): 12.305512
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.684534703535392
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.571577373090177
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.409174038717114
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.165334923559294
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.694844220530362
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.305093051886469
+Epoch number: 91
+Train Sum Rate (epoch mean): 13.82278
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6899098991914194
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.576544758362856
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.4042305713868295
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.145519881057735
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.77953200942767
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.319147423885302
+Saved new best U_Best checkpoint (U_Val=7.319147)
+Epoch number: 92
+Train Sum Rate (epoch mean): 2.7736068
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.7034365757243812
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5873141201685
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.402045194528099
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.118191337963609
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.794758326076956
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.32114911089231
+Saved new best U_Best checkpoint (U_Val=7.321149)
+Epoch number: 93
+Train Sum Rate (epoch mean): 10.640118
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.68334066366734
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.570197423258262
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.407230315790742
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.158311354323528
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.753610433081448
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.314538038024264
+Epoch number: 94
+Train Sum Rate (epoch mean): 9.9917
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6734212587507253
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.560437169918647
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.404958388896148
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.170659329033684
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.733774384745178
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.3086501062688765
+Epoch number: 95
+Train Sum Rate (epoch mean): 4.6546755
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.676901139093406
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5640313399329724
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.408021116596613
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.164929095382638
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.747718928493827
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.312320323899892
+Epoch number: 96
+Train Sum Rate (epoch mean): 11.352489
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6744168665856833
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.561075852805184
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.407632756810857
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.170802099000207
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.728679867473824
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.308521488535151
+Epoch number: 97
+Train Sum Rate (epoch mean): 7.3812695
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6739682652200172
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.560368448730226
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.408181849762797
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.170955352916268
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.726028561655912
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.307900495657044
+Epoch number: 98
+Train Sum Rate (epoch mean): 3.2503138
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.67438012870055
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5618666056689903
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.407773487076035
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.168174652284508
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.73352829604915
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.309144633955846
+Epoch number: 99
+Train Sum Rate (epoch mean): 2.673641
+Validation U_Val @ SNR -10 dB (mean over 5000 samples): 1.6748282318934848
+Validation U_Val @ SNR -5 dB (mean over 5000 samples): 3.5620651344984102
+Validation U_Val @ SNR 0 dB (mean over 5000 samples): 6.406408788168535
+Validation U_Val @ SNR 5 dB (mean over 5000 samples): 10.168131193745976
+Validation U_Val @ SNR 10 dB (mean over 5000 samples): 14.73709981371389
+Validation U_Val (mean over SNR points, used for U_Best / save): 7.30970663240406
