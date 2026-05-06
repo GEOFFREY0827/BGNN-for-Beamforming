@@ -158,11 +158,57 @@ def sample_random_graph_config(num_ant_per_chain, user_range, rf_range):
     return num_user, num_ant, num_rf
 
 
+def build_fixed_val_batches(
+    num_val_batches,
+    batch_size,
+    num_ant_per_chain,
+    user_range,
+    rf_range,
+    use_random_graph,
+    num_user,
+    num_ant,
+    num_rf,
+    num_cl,
+    num_ray,
+    seed,
+):
+    """
+    一次性生成固定验证 batch：信道存 CPU，各 epoch、各验证 SNR 共用同一批样本，
+    避免「每 epoch 重采样」带来的验证曲线抖动；构建完后恢复 RNG 状态，不影响后续训练随机性。
+    返回 list[(temp_channel_cpu, nrf), ...]，temp_channel 与训练时一致为 complex。
+    """
+    rng_py = random.getstate()
+    rng_np = np.random.get_state()
+    rng_torch = torch.get_rng_state()
+    rng_cuda = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+    try:
+        random.seed(seed)
+        np.random.seed(int(seed) & 0xFFFFFFFF)
+        torch.manual_seed(seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(seed)
+        batches = []
+        for _ in range(num_val_batches):
+            if use_random_graph:
+                nu, na, nrf = sample_random_graph_config(num_ant_per_chain, user_range, rf_range)
+            else:
+                nu, na, nrf = num_user, num_ant, num_rf
+            temp_channel = channel_generate(batch_size, nu, na, num_cl=num_cl, num_ray=num_ray).cpu()
+            batches.append((temp_channel, int(nrf)))
+        return batches
+    finally:
+        random.setstate(rng_py)
+        np.random.set_state(rng_np)
+        torch.set_rng_state(rng_torch)
+        if rng_cuda is not None:
+            torch.cuda.set_rng_state_all(rng_cuda)
+
+
 def _validate_bgnn_at_snr(
     DNN, num_val_batches, batch_size, val_snr_db, num_ant_per_chain, user_range, rf_range,
     use_random_graph, num_user, num_ant, num_rf, num_cl, num_ray
 ):
-    """单个验证 SNR（dB）下，对 num_val_batches 个 batch 求平均和速率。"""
+    """单个验证 SNR（dB）下，对 num_val_batches 个 batch 求平均和速率（每调用重新随机信道，方差较大）。"""
     DNN.eval()
     val_rates = []
     P_pow_val = float(10.0 ** (val_snr_db / 10.0))
@@ -182,14 +228,51 @@ def _validate_bgnn_at_snr(
     return torch.stack(val_rates).mean()
 
 
+def _validate_bgnn_at_snr_fixed_batches(DNN, val_batches, val_snr_db):
+    """在固定验证 batch 上评估单个 SNR（dB）；信道与射频数来自 build_fixed_val_batches。"""
+    DNN.eval()
+    val_rates = []
+    P_pow_val = float(10.0 ** (val_snr_db / 10.0))
+    with torch.no_grad():
+        for temp_channel_cpu, nrf in val_batches:
+            temp_channel = temp_channel_cpu.to(device=device_num)
+            temp_channel_float = torch.cat([temp_channel.real, temp_channel.imag], dim=2)
+            F_target_temp_2 = F_init_generate(temp_channel_float, nrf)
+            F, V, Rate_iter, D = DNN.forward(temp_channel_float, F_target_temp_2, nrf, P_pow=P_pow_val)
+            Rate_temp = torch.mean(Sum_rate(temp_channel, F, V))
+            val_rates.append(Rate_temp.detach().cpu())
+    DNN.train()
+    return torch.stack(val_rates).mean()
+
+
 def _validate_bgnn(
-    DNN, num_val_batches, batch_size, val_snr_db_list, num_ant_per_chain, user_range, rf_range,
-    use_random_graph, num_user, num_ant, num_rf, num_cl, num_ray
+    DNN,
+    num_val_batches,
+    batch_size,
+    val_snr_db_list,
+    num_ant_per_chain,
+    user_range,
+    rf_range,
+    use_random_graph,
+    num_user,
+    num_ant,
+    num_rf,
+    num_cl,
+    num_ray,
+    val_batches=None,
 ):
     """
     在多个 SNR（dB）上分别做验证；返回 (各 SNR 均值的整体平均, 各 SNR 均值的一维张量)。
-    best checkpoint 可用前者作为标量指标。
+    若提供 val_batches（固定信道列表），各 SNR 共用同一批信道，仅改变 P_pow，验证方差远小于每 SNR 重采样。
+    若 val_batches 为 None，则退回旧逻辑（每 SNR、每 batch 均重新随机生成信道）。
     """
+    if val_batches is not None:
+        per_snr = [
+            _validate_bgnn_at_snr_fixed_batches(DNN, val_batches, float(s_db))
+            for s_db in val_snr_db_list
+        ]
+        stacked = torch.stack(per_snr)
+        return stacked.mean(), stacked
     per_snr = []
     for s_db in val_snr_db_list:
         m = _validate_bgnn_at_snr(
@@ -216,6 +299,15 @@ def Update(
     val_snr_db=None,
     val_snr_db_list=None,
     num_val_batches=40,
+    val_use_fixed_batches=True,
+    val_seed=42,
+    val_refresh_every_epochs=None,
+    val_checkpoint_metric="fixed",
+    val_report_unbiased_batches=0,
+    val_metric_ema_decay=0.0,
+    train_snr_sampling_mode="batch",
+    train_graph_sampling_mode="batch",
+    train_rate_ema_decay=0.0,
     save_best_val=True,
     early_stop_patience=None,
     num_cl=5,
@@ -225,13 +317,21 @@ def Update(
     训练 BGNN。
     - 若提供 user_range 与 rf_range（例如 (2,8) 与 (3,8)），则每个 mini-batch 随机采样 K、RF 链数（从而 N 可变）。
     - 否则使用固定的 num_user、num_ant、num_rf（三者均需传入）。
-    - snr_db_range：若为 (low, high)，每个 mini-batch 在 [low, high] 上均匀随机 SNR（dB），对应 P_pow=10^(SNR/10)；
-      若为 None，则全程使用 SNR（dB）对应的固定功率。
+    - snr_db_range：若为 (low, high)，默认每个 mini-batch 独立均匀随机 SNR（train_snr_sampling_mode='batch'），和速率 batch 间方差很大；
+      若设为 train_snr_sampling_mode='epoch'，则每个 epoch 只采样一次 SNR，该 epoch 内各 batch 共用同一 P_pow，曲线平滑得多。
+    - train_graph_sampling_mode：随机图时 'batch' 每个 mini-batch 重新采样 (K, RF)；'epoch' 则每个 epoch 固定一组 (K, RF)，
+      降低同一 epoch 内因图规模跳变带来的和速率抖动（但每个 epoch 见到的图规模多样性下降）。
+    - train_rate_ema_decay：对「epoch 平均训练 sum rate」做跨 epoch 的指数平滑（0 关闭），便于看趋势。
     - val_snr_db：单个验证 SNR（dB）；仅当 val_snr_db_list 为 None 时生效，默认与 SNR 相同。
     - val_snr_db_list：多个验证 SNR（dB），如 [-10, -5, 0, 5]；若提供则忽略 val_snr_db。
-      每个 SNR 各跑 num_val_batches；打印各点均值，并以「各 SNR 均值的算术平均」作为 best_val。
-    - early_stop_patience：正整数时启用早停——若 save_best_val 为 True，验证指标「Validation mean over SNR points」
-      连续若干 epoch **未严格超过**历史最优则终止训练；None 表示不早停。
+      每个 SNR 各跑 num_val_batches；打印各点均值；选 best 的指标由 val_checkpoint_metric 决定。
+    - val_use_fixed_batches：True 时用固定验证信道池（见 val_refresh_every_epochs），曲线平滑；False 时每 epoch 重采样（无偏但方差大）。
+    - val_refresh_every_epochs：若为正整数且 val_use_fixed_batches，则每隔该 epoch 数用新种子重建验证池，减轻「长期盯着同一有限样本」带来的选模偏差。
+    - val_checkpoint_metric：'fixed' 使用固定池上的均值做 best/早停（低方差、可能有有限样本偏差）；'unbiased' 每 epoch 完全重采样 num_val_batches
+      次估计期望性能再做 best/早停（更接近无偏、曲线更抖）。亦可固定池仅作监控，另设 val_report_unbiased_batches 打印无偏估计。
+    - val_report_unbiased_batches：>0 且选模为 fixed 时，每个 epoch 额外用这么多 batch/SNR 做一次无偏估计并打印（不参与选模，除非 val_checkpoint_metric='unbiased'）。
+    - val_metric_ema_decay：位于 [0,1)。为 0 时选 best/早停使用原始 epoch 验证均值；例如 0.85 时对验证均值做 EMA。
+    - early_stop_patience：正整数时启用早停；None 表示不早停。
     验证集与训练使用相同的图规模分布；验证更好时保存 best_val 权重。
     """
     torch.cuda.empty_cache()
@@ -251,7 +351,6 @@ def Update(
 
     ref_user = num_user if num_user is not None else user_range[1]
     ref_rf = num_rf if num_rf is not None else rf_range[1]
-    best_val = float("-inf")
     if val_snr_db_list is not None:
         val_snr_list = [float(x) for x in val_snr_db_list]
     elif val_snr_db is not None:
@@ -276,13 +375,118 @@ def Update(
     epochs_no_improve = 0
     last_epoch = num_Epoch
 
+    ckpt_metric = val_checkpoint_metric.strip().lower()
+    if ckpt_metric not in ("fixed", "unbiased"):
+        raise ValueError("val_checkpoint_metric must be 'fixed' or 'unbiased'")
+
+    val_batches = None
+    if val_use_fixed_batches:
+        val_batches = build_fixed_val_batches(
+            num_val_batches,
+            batch_size,
+            num_ant_per_chain,
+            user_range if use_random_graph else (num_user, num_user),
+            rf_range if use_random_graph else (num_rf, num_rf),
+            use_random_graph,
+            num_user,
+            num_ant,
+            num_rf,
+            num_cl,
+            num_ray,
+            int(val_seed),
+        )
+        extra = ""
+        if val_refresh_every_epochs is not None and int(val_refresh_every_epochs) > 0:
+            extra = " Pool refreshes every %d epochs (new seed) to limit finite-set bias." % int(
+                val_refresh_every_epochs
+            )
+        print(
+            "Validation: fixed %d batches (seed=%s), shared across epochs & SNR; checkpoint_metric=%s.%s"
+            % (num_val_batches, val_seed, ckpt_metric, extra)
+        )
+    else:
+        print(
+            "Validation: resampling each epoch (unbiased MC; high variance). checkpoint_metric=%s."
+            % ckpt_metric
+        )
+
+    ema_decay = float(val_metric_ema_decay)
+    if ema_decay < 0 or ema_decay >= 1:
+        raise ValueError("val_metric_ema_decay must be in [0, 1).")
+    val_ema = None
+    best_metric = float("-inf")
+
+    snr_mode = train_snr_sampling_mode.strip().lower()
+    graph_mode = train_graph_sampling_mode.strip().lower()
+    if snr_mode not in ("batch", "epoch"):
+        raise ValueError("train_snr_sampling_mode must be 'batch' or 'epoch'")
+    if graph_mode not in ("batch", "epoch"):
+        raise ValueError("train_graph_sampling_mode must be 'batch' or 'epoch'")
+    train_r_ema_decay = float(train_rate_ema_decay)
+    if train_r_ema_decay < 0 or train_r_ema_decay >= 1:
+        raise ValueError("train_rate_ema_decay must be in [0, 1).")
+    train_rate_ema_val = None
+
+    if snr_db_range is not None:
+        print(
+            "Train SNR sampling: %s (epoch = one SNR per epoch when using snr_db_range)."
+            % snr_mode
+        )
+    if use_random_graph:
+        print(
+            "Train random graph sampling: %s (epoch = one (K, RF, N) per epoch)."
+            % graph_mode
+        )
+
     for ne in np.arange(0, num_Epoch):
         print("Epoch number:", ne)
+        if (
+            val_use_fixed_batches
+            and val_refresh_every_epochs is not None
+            and int(val_refresh_every_epochs) > 0
+            and ne > 0
+            and ne % int(val_refresh_every_epochs) == 0
+        ):
+            block = ne // int(val_refresh_every_epochs)
+            new_seed = int(val_seed) + block * 1000003
+            val_batches = build_fixed_val_batches(
+                num_val_batches,
+                batch_size,
+                num_ant_per_chain,
+                user_range if use_random_graph else (num_user, num_user),
+                rf_range if use_random_graph else (num_rf, num_rf),
+                use_random_graph,
+                num_user,
+                num_ant,
+                num_rf,
+                num_cl,
+                num_ray,
+                new_seed,
+            )
+            print(
+                "Refreshed fixed val batches (period=%d epochs, block=%d, seed=%d)"
+                % (int(val_refresh_every_epochs), block, new_seed)
+            )
+
+        P_pow_epoch = None
+        if snr_db_range is not None and snr_mode == "epoch":
+            snr_ep = random.uniform(float(snr_db_range[0]), float(snr_db_range[1]))
+            P_pow_epoch = float(10.0 ** (snr_ep / 10.0))
+
+        graph_epoch = None
+        if use_random_graph and graph_mode == "epoch":
+            graph_epoch = sample_random_graph_config(
+                num_ant_per_chain, user_range, rf_range
+            )
+
         for nb in np.arange(0, num_batch):
             if use_random_graph:
-                num_user_b, num_ant_b, num_rf_b = sample_random_graph_config(
-                    num_ant_per_chain, user_range, rf_range
-                )
+                if graph_mode == "epoch":
+                    num_user_b, num_ant_b, num_rf_b = graph_epoch
+                else:
+                    num_user_b, num_ant_b, num_rf_b = sample_random_graph_config(
+                        num_ant_per_chain, user_range, rf_range
+                    )
             else:
                 num_user_b, num_ant_b, num_rf_b = num_user, num_ant, num_rf
 
@@ -293,8 +497,11 @@ def Update(
             F_target_temp_2 = F_init_generate(temp_channel_float, num_rf_b)
 
             if snr_db_range is not None:
-                snr_b = random.uniform(float(snr_db_range[0]), float(snr_db_range[1]))
-                P_pow_b = float(10.0 ** (snr_b / 10.0))
+                if snr_mode == "epoch":
+                    P_pow_b = P_pow_epoch
+                else:
+                    snr_b = random.uniform(float(snr_db_range[0]), float(snr_db_range[1]))
+                    P_pow_b = float(10.0 ** (snr_b / 10.0))
             else:
                 P_pow_b = float(10.0 ** (SNR / 10.0))
 
@@ -310,38 +517,162 @@ def Update(
 
         scheduler.step()
         rate_epoch = torch.mean(Rate_all[ne, :])
-        print("The Sum Rate in this Epoch is :", rate_epoch.cpu().detach().numpy())
+        rate_std = torch.std(Rate_all[ne, :], unbiased=False)
+        if train_r_ema_decay > 0:
+            re = float(rate_epoch.detach().cpu())
+            if train_rate_ema_val is None:
+                train_rate_ema_val = re
+            else:
+                train_rate_ema_val = (
+                    train_r_ema_decay * train_rate_ema_val
+                    + (1.0 - train_r_ema_decay) * re
+                )
+            print(
+                "Train Sum Rate (epoch mean): %s  (batch std over minibatches: %.6f)  EMA(%.4f): %.6f"
+                % (
+                    rate_epoch.cpu().detach().numpy(),
+                    float(rate_std.detach().cpu()),
+                    train_r_ema_decay,
+                    train_rate_ema_val,
+                )
+            )
+        else:
+            print(
+                "Train Sum Rate (epoch mean): %s  (batch std over minibatches: %.6f)"
+                % (rate_epoch.cpu().detach().numpy(), float(rate_std.detach().cpu()))
+            )
 
-        val_mean, val_per_snr = _validate_bgnn(
-            DNN,
-            num_val_batches,
-            batch_size,
-            val_snr_list,
-            num_ant_per_chain,
-            user_range if use_random_graph else (num_user, num_user),
-            rf_range if use_random_graph else (num_rf, num_rf),
-            use_random_graph,
-            num_user,
-            num_ant,
-            num_rf,
-            num_cl,
-            num_ray,
-        )
-        for i, s_db in enumerate(val_snr_list):
-            print("Validation SNR %g dB mean Sum Rate: %s" % (s_db, val_per_snr[i].numpy()))
-        print("Validation mean over SNR points (for best checkpoint):", val_mean.numpy())
+        ur_low = user_range if use_random_graph else (num_user, num_user)
+        rf_low = rf_range if use_random_graph else (num_rf, num_rf)
 
-        val_scalar = val_mean.item()
-        strictly_better = val_scalar > best_val
-        if save_best_val and val_scalar >= best_val:
-            best_val = val_scalar
+        if val_use_fixed_batches and val_batches is not None:
+            val_mean_fixed, val_per_fixed = _validate_bgnn(
+                DNN,
+                num_val_batches,
+                batch_size,
+                val_snr_list,
+                num_ant_per_chain,
+                ur_low,
+                rf_low,
+                use_random_graph,
+                num_user,
+                num_ant,
+                num_rf,
+                num_cl,
+                num_ray,
+                val_batches=val_batches,
+            )
+            for i, s_db in enumerate(val_snr_list):
+                print(
+                    "Validation [fixed pool] SNR %g dB mean Sum Rate: %s"
+                    % (s_db, val_per_fixed[i].numpy())
+                )
+            print("Validation [fixed pool] mean over SNR (raw):", val_mean_fixed.numpy())
+        else:
+            val_mean_fixed, val_per_fixed = None, None
+
+        if ckpt_metric == "unbiased":
+            val_mean_sel, val_per_sel = _validate_bgnn(
+                DNN,
+                num_val_batches,
+                batch_size,
+                val_snr_list,
+                num_ant_per_chain,
+                ur_low,
+                rf_low,
+                use_random_graph,
+                num_user,
+                num_ant,
+                num_rf,
+                num_cl,
+                num_ray,
+                val_batches=None,
+            )
+            for i, s_db in enumerate(val_snr_list):
+                print(
+                    "Validation [unbiased MC, used for ckpt] SNR %g dB mean Sum Rate: %s"
+                    % (s_db, val_per_sel[i].numpy())
+                )
+            print(
+                "Validation [unbiased MC] mean over SNR (raw, used for best ckpt):",
+                val_mean_sel.numpy(),
+            )
+            val_scalar = val_mean_sel.item()
+        elif val_use_fixed_batches and val_batches is not None:
+            val_scalar = val_mean_fixed.item()
+        else:
+            val_mean_sel, val_per_sel = _validate_bgnn(
+                DNN,
+                num_val_batches,
+                batch_size,
+                val_snr_list,
+                num_ant_per_chain,
+                ur_low,
+                rf_low,
+                use_random_graph,
+                num_user,
+                num_ant,
+                num_rf,
+                num_cl,
+                num_ray,
+                val_batches=None,
+            )
+            for i, s_db in enumerate(val_snr_list):
+                print("Validation SNR %g dB mean Sum Rate: %s" % (s_db, val_per_sel[i].numpy()))
+            print("Validation mean over SNR points (raw):", val_mean_sel.numpy())
+            val_scalar = val_mean_sel.item()
+
+        rep_n = int(val_report_unbiased_batches)
+        if ckpt_metric == "fixed" and rep_n > 0 and val_use_fixed_batches and val_batches is not None:
+            val_mean_rep, _ = _validate_bgnn(
+                DNN,
+                rep_n,
+                batch_size,
+                val_snr_list,
+                num_ant_per_chain,
+                ur_low,
+                rf_low,
+                use_random_graph,
+                num_user,
+                num_ant,
+                num_rf,
+                num_cl,
+                num_ray,
+                val_batches=None,
+            )
+            print(
+                "Validation [unbiased MC, monitor only, %d batches/SNR]: mean over SNR = %s"
+                % (rep_n, val_mean_rep.numpy())
+            )
+        if ema_decay > 0:
+            if val_ema is None:
+                val_ema = val_scalar
+            else:
+                val_ema = ema_decay * val_ema + (1.0 - ema_decay) * val_scalar
+            metric_for_selection = val_ema
+            print(
+                "Validation EMA (decay=%.4f, used for best ckpt / early stop if enabled): %.6f"
+                % (ema_decay, val_ema)
+            )
+        else:
+            metric_for_selection = val_scalar
+
+        strictly_better = metric_for_selection > best_metric
+        if save_best_val and metric_for_selection >= best_metric:
+            best_metric = metric_for_selection
             torch.save(
                 DNN.state_dict(),
                 dir
                 + "/best_val_Without_BN_BGNN_MLP_numAntennaPerChain_%d_numM_%d_numIter_%d_SNR_%s_dB.pth"
                 % (num_ant_per_chain, num_ant_per_chain, num_iter, snr_ckpt_tag.replace(".", "p")),
             )
-            print("Saved new best validation checkpoint (%.6f)" % best_val)
+            if ema_decay > 0:
+                print(
+                    "Saved new best checkpoint (selection EMA=%.6f, epoch raw mean=%.6f)"
+                    % (best_metric, val_scalar)
+                )
+            else:
+                print("Saved new best validation checkpoint (raw mean=%.6f)" % val_scalar)
 
         torch.save(
             DNN.state_dict(),
@@ -359,8 +690,8 @@ def Update(
             if epochs_no_improve >= int(early_stop_patience):
                 last_epoch = ne + 1
                 print(
-                    "Early stopping: no strict validation improvement for %d epochs (stopped after epoch %d, best val %.6f)."
-                    % (int(early_stop_patience), ne, best_val)
+                    "Early stopping: no strict improvement on selection metric for %d epochs (stopped after epoch %d, best metric %.6f)."
+                    % (int(early_stop_patience), ne, best_metric)
                 )
                 break
     return Rate_all[:last_epoch, :]

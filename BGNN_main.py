@@ -25,6 +25,17 @@ USER_RANGE = (2, 8)
 RF_RANGE = (3, 8)
 # 每个验证 SNR 上使用的 mini-batch 数；增大可降低验证估计方差，每 epoch 验证耗时近似线性增加
 NUM_VAL_BATCHES = 100
+# 固定验证 batch：曲线稳，但长期可能偏向有限样本；可配合 VAL_REFRESH_EVERY_EPOCHS 定期换新池
+VAL_USE_FIXED_BATCHES = True
+VAL_SEED = 42
+# 例如 10：每 10 个 epoch 用新种子重建固定验证池，减轻「盯死一批信道」的选模偏差
+VAL_REFRESH_EVERY_EPOCHS = None
+# 'fixed'：选 best/早停看固定池指标；'unbiased'：每 epoch 完全重采样（无偏、方差大）
+VAL_CHECKPOINT_METRIC = 'fixed'
+# >0 且 CHECKPOINT_METRIC 为 fixed 时，额外打印一次无偏蒙特卡洛均值（不参与选模），便于对照
+VAL_REPORT_UNBIASED_BATCHES = 0
+# 对 epoch 验证均值做指数平滑（0 关闭）；如 0.85 可减轻尖峰对 best 权重与早停的影响
+VAL_METRIC_EMA_DECAY = 0.0
 SAVE_BEST_VAL = True
 # 验证指标连续若干 epoch 无严格提升则停止；None 表示不早停
 EARLY_STOP_PATIENCE = 20
@@ -37,6 +48,12 @@ num_Epoch, num_batch, batch_size = 100, 100, 32
 SNR = 0
 # 每个 mini-batch 在 [low, high] dB 上均匀随机；None 表示全程固定用 SNR
 SNR_DB_RANGE = (-10, 10)
+# 训练时 SNR：'batch' 每个 mini-batch 独立抽 SNR（和速率 batch 间极差极大）；'epoch' 每个 epoch 共用一个 SNR（强烈推荐）
+TRAIN_SNR_SAMPLING_MODE = 'epoch'
+# 随机图：'batch' 每步抽 K、RF；'epoch' 每个 epoch 固定一组 K、RF（降低当 epoch 内抖动，但削弱单 epoch 内规模多样性）
+TRAIN_GRAPH_SAMPLING_MODE = 'batch'
+# 对 epoch 平均训练 sum rate 做跨 epoch EMA（0 关闭）；便于观察趋势，不改变优化过程
+TRAIN_RATE_EMA_DECAY = 0.88
 P_pow = 10**(SNR/10)
 num_cl, num_ray,  = 5, 2
 
@@ -79,6 +96,15 @@ loss_all = Update(
     snr_db_range=SNR_DB_RANGE,
     val_snr_db_list=VAL_SNR_DB_LIST,
     num_val_batches=NUM_VAL_BATCHES,
+    val_use_fixed_batches=VAL_USE_FIXED_BATCHES,
+    val_seed=VAL_SEED,
+    val_refresh_every_epochs=VAL_REFRESH_EVERY_EPOCHS,
+    val_checkpoint_metric=VAL_CHECKPOINT_METRIC,
+    val_report_unbiased_batches=VAL_REPORT_UNBIASED_BATCHES,
+    val_metric_ema_decay=VAL_METRIC_EMA_DECAY,
+    train_snr_sampling_mode=TRAIN_SNR_SAMPLING_MODE,
+    train_graph_sampling_mode=TRAIN_GRAPH_SAMPLING_MODE,
+    train_rate_ema_decay=TRAIN_RATE_EMA_DECAY,
     save_best_val=SAVE_BEST_VAL,
     early_stop_patience=EARLY_STOP_PATIENCE,
 )
