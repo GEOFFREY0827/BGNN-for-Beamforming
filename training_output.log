@@ -1,0 +1,312 @@
+nohup: ignoring input
+Epoch number: 0
+The Sum Rate in this Epoch is : 2.7813969
+Validation SNR -10 dB mean Sum Rate: 1.4645067239670009
+Validation SNR -5 dB mean Sum Rate: 2.993162074881325
+Validation SNR 0 dB mean Sum Rate: 5.140721348253349
+Validation SNR 5 dB mean Sum Rate: 8.327389936507535
+Validation mean over SNR points (for best checkpoint): 4.481445020902303
+Saved new best validation checkpoint (4.481445)
+Epoch number: 1
+The Sum Rate in this Epoch is : 3.1421347
+Validation SNR -10 dB mean Sum Rate: 1.549169607752703
+Validation SNR -5 dB mean Sum Rate: 3.0112857298853273
+Validation SNR 0 dB mean Sum Rate: 5.617094382468203
+Validation SNR 5 dB mean Sum Rate: 8.034232994219067
+Validation mean over SNR points (for best checkpoint): 4.552945678581326
+Saved new best validation checkpoint (4.552946)
+Epoch number: 2
+The Sum Rate in this Epoch is : 3.0889432
+Validation SNR -10 dB mean Sum Rate: 1.4876260439104652
+Validation SNR -5 dB mean Sum Rate: 2.944832441887494
+Validation SNR 0 dB mean Sum Rate: 5.780967261859982
+Validation SNR 5 dB mean Sum Rate: 8.892643696899906
+Validation mean over SNR points (for best checkpoint): 4.776517361139462
+Saved new best validation checkpoint (4.776517)
+Epoch number: 3
+The Sum Rate in this Epoch is : 3.208531
+Validation SNR -10 dB mean Sum Rate: 1.5889020864382057
+Validation SNR -5 dB mean Sum Rate: 3.233957322239854
+Validation SNR 0 dB mean Sum Rate: 5.490725693279926
+Validation SNR 5 dB mean Sum Rate: 8.656880940961907
+Validation mean over SNR points (for best checkpoint): 4.742616510729974
+Epoch number: 4
+The Sum Rate in this Epoch is : 3.1904879
+Validation SNR -10 dB mean Sum Rate: 1.4219837326332438
+Validation SNR -5 dB mean Sum Rate: 3.039214432125156
+Validation SNR 0 dB mean Sum Rate: 5.375778608417657
+Validation SNR 5 dB mean Sum Rate: 9.00531849534634
+Validation mean over SNR points (for best checkpoint): 4.7105738171306
+Epoch number: 5
+The Sum Rate in this Epoch is : 3.2078826
+Validation SNR -10 dB mean Sum Rate: 1.615522001380434
+Validation SNR -5 dB mean Sum Rate: 3.2651629782796787
+Validation SNR 0 dB mean Sum Rate: 5.729585074848117
+Validation SNR 5 dB mean Sum Rate: 8.586662011565558
+Validation mean over SNR points (for best checkpoint): 4.799233016518447
+Saved new best validation checkpoint (4.799233)
+Epoch number: 6
+The Sum Rate in this Epoch is : 3.4584332
+Validation SNR -10 dB mean Sum Rate: 1.5120585231170596
+Validation SNR -5 dB mean Sum Rate: 3.332282667234979
+Validation SNR 0 dB mean Sum Rate: 5.789544220605859
+Validation SNR 5 dB mean Sum Rate: 9.03258111231345
+Validation mean over SNR points (for best checkpoint): 4.9166166308178365
+Saved new best validation checkpoint (4.916617)
+Epoch number: 7
+The Sum Rate in this Epoch is : 3.360602
+Validation SNR -10 dB mean Sum Rate: 1.818728384134004
+Validation SNR -5 dB mean Sum Rate: 3.4628249356898015
+Validation SNR 0 dB mean Sum Rate: 5.710054680629684
+Validation SNR 5 dB mean Sum Rate: 9.938421589664088
+Validation mean over SNR points (for best checkpoint): 5.232507397529394
+Saved new best validation checkpoint (5.232507)
+Epoch number: 8
+The Sum Rate in this Epoch is : 3.5744662
+Validation SNR -10 dB mean Sum Rate: 1.8044533348380134
+Validation SNR -5 dB mean Sum Rate: 3.3925168788211892
+Validation SNR 0 dB mean Sum Rate: 6.182693524530714
+Validation SNR 5 dB mean Sum Rate: 9.811614491071058
+Validation mean over SNR points (for best checkpoint): 5.297819557315243
+Saved new best validation checkpoint (5.297820)
+Epoch number: 9
+The Sum Rate in this Epoch is : 3.2777176
+Validation SNR -10 dB mean Sum Rate: 1.590613448857176
+Validation SNR -5 dB mean Sum Rate: 3.468247714379929
+Validation SNR 0 dB mean Sum Rate: 5.926437418390105
+Validation SNR 5 dB mean Sum Rate: 9.706700544944026
+Validation mean over SNR points (for best checkpoint): 5.172999781642808
+Epoch number: 10
+The Sum Rate in this Epoch is : 3.5625598
+Validation SNR -10 dB mean Sum Rate: 1.6221944648677398
+Validation SNR -5 dB mean Sum Rate: 3.5767789458137136
+Validation SNR 0 dB mean Sum Rate: 6.214072477867349
+Validation SNR 5 dB mean Sum Rate: 9.423056914690088
+Validation mean over SNR points (for best checkpoint): 5.209025700809723
+Epoch number: 11
+The Sum Rate in this Epoch is : 3.5513833
+Validation SNR -10 dB mean Sum Rate: 1.8450212364881076
+Validation SNR -5 dB mean Sum Rate: 3.8116895803121116
+Validation SNR 0 dB mean Sum Rate: 6.297614600337376
+Validation SNR 5 dB mean Sum Rate: 9.104966196621785
+Validation mean over SNR points (for best checkpoint): 5.264822903439844
+Epoch number: 12
+The Sum Rate in this Epoch is : 3.5918941
+Validation SNR -10 dB mean Sum Rate: 1.67810439843637
+Validation SNR -5 dB mean Sum Rate: 3.521726082777807
+Validation SNR 0 dB mean Sum Rate: 5.928561137366369
+Validation SNR 5 dB mean Sum Rate: 9.642936315123091
+Validation mean over SNR points (for best checkpoint): 5.19283198342591
+Epoch number: 13
+The Sum Rate in this Epoch is : 3.5914898
+Validation SNR -10 dB mean Sum Rate: 1.7188846093197658
+Validation SNR -5 dB mean Sum Rate: 3.4641488019336606
+Validation SNR 0 dB mean Sum Rate: 5.68390115048831
+Validation SNR 5 dB mean Sum Rate: 9.734470841384246
+Validation mean over SNR points (for best checkpoint): 5.150351350781495
+Epoch number: 14
+The Sum Rate in this Epoch is : 3.5753486
+Validation SNR -10 dB mean Sum Rate: 1.754525881660975
+Validation SNR -5 dB mean Sum Rate: 3.2832049374729997
+Validation SNR 0 dB mean Sum Rate: 5.9208948108776855
+Validation SNR 5 dB mean Sum Rate: 9.765366846050998
+Validation mean over SNR points (for best checkpoint): 5.180998119015665
+Epoch number: 15
+The Sum Rate in this Epoch is : 3.6516538
+Validation SNR -10 dB mean Sum Rate: 1.7224639737380574
+Validation SNR -5 dB mean Sum Rate: 3.5752890664370724
+Validation SNR 0 dB mean Sum Rate: 6.185460311663494
+Validation SNR 5 dB mean Sum Rate: 9.59240986459002
+Validation mean over SNR points (for best checkpoint): 5.2689058041071615
+Epoch number: 16
+The Sum Rate in this Epoch is : 3.7133934
+Validation SNR -10 dB mean Sum Rate: 1.838509314481391
+Validation SNR -5 dB mean Sum Rate: 3.504764495552313
+Validation SNR 0 dB mean Sum Rate: 6.40454054963507
+Validation SNR 5 dB mean Sum Rate: 9.78077660337259
+Validation mean over SNR points (for best checkpoint): 5.382147740760341
+Saved new best validation checkpoint (5.382148)
+Epoch number: 17
+The Sum Rate in this Epoch is : 3.569397
+Validation SNR -10 dB mean Sum Rate: 1.7661077015337074
+Validation SNR -5 dB mean Sum Rate: 3.692326241892122
+Validation SNR 0 dB mean Sum Rate: 6.170139147733467
+Validation SNR 5 dB mean Sum Rate: 9.759410198474395
+Validation mean over SNR points (for best checkpoint): 5.346995822408423
+Epoch number: 18
+The Sum Rate in this Epoch is : 3.6067276
+Validation SNR -10 dB mean Sum Rate: 1.6936425668571775
+Validation SNR -5 dB mean Sum Rate: 3.5111675916270793
+Validation SNR 0 dB mean Sum Rate: 6.336148653106726
+Validation SNR 5 dB mean Sum Rate: 9.700525599078025
+Validation mean over SNR points (for best checkpoint): 5.310371102667252
+Epoch number: 19
+The Sum Rate in this Epoch is : 3.5649378
+Validation SNR -10 dB mean Sum Rate: 1.6306698030704048
+Validation SNR -5 dB mean Sum Rate: 3.287106424047573
+Validation SNR 0 dB mean Sum Rate: 5.997580513094723
+Validation SNR 5 dB mean Sum Rate: 8.96926213706285
+Validation mean over SNR points (for best checkpoint): 4.971154719318887
+Epoch number: 20
+The Sum Rate in this Epoch is : 3.6225457
+Validation SNR -10 dB mean Sum Rate: 1.7545112121819475
+Validation SNR -5 dB mean Sum Rate: 3.6207312494548383
+Validation SNR 0 dB mean Sum Rate: 5.901947436122731
+Validation SNR 5 dB mean Sum Rate: 9.033007925532667
+Validation mean over SNR points (for best checkpoint): 5.077549455823046
+Epoch number: 21
+The Sum Rate in this Epoch is : 3.5783148
+Validation SNR -10 dB mean Sum Rate: 1.7849424766349256
+Validation SNR -5 dB mean Sum Rate: 3.5367479301059377
+Validation SNR 0 dB mean Sum Rate: 6.206139939367182
+Validation SNR 5 dB mean Sum Rate: 9.032413228564783
+Validation mean over SNR points (for best checkpoint): 5.140060893668207
+Epoch number: 22
+The Sum Rate in this Epoch is : 3.694526
+Validation SNR -10 dB mean Sum Rate: 1.8748375292107844
+Validation SNR -5 dB mean Sum Rate: 3.755426707717054
+Validation SNR 0 dB mean Sum Rate: 6.352107766711192
+Validation SNR 5 dB mean Sum Rate: 9.180015312951658
+Validation mean over SNR points (for best checkpoint): 5.290596829147672
+Epoch number: 23
+The Sum Rate in this Epoch is : 3.5170286
+Validation SNR -10 dB mean Sum Rate: 1.790818658991796
+Validation SNR -5 dB mean Sum Rate: 3.6715676881165273
+Validation SNR 0 dB mean Sum Rate: 6.231396714714459
+Validation SNR 5 dB mean Sum Rate: 9.815657424976605
+Validation mean over SNR points (for best checkpoint): 5.377360121699846
+Epoch number: 24
+The Sum Rate in this Epoch is : 3.622178
+Validation SNR -10 dB mean Sum Rate: 1.8391856096148935
+Validation SNR -5 dB mean Sum Rate: 3.5377199735933624
+Validation SNR 0 dB mean Sum Rate: 6.05424076691713
+Validation SNR 5 dB mean Sum Rate: 8.872752834458273
+Validation mean over SNR points (for best checkpoint): 5.075974796145914
+Epoch number: 25
+The Sum Rate in this Epoch is : 3.3503883
+Validation SNR -10 dB mean Sum Rate: 1.6895704099606348
+Validation SNR -5 dB mean Sum Rate: 3.5865820090922744
+Validation SNR 0 dB mean Sum Rate: 5.721212886663067
+Validation SNR 5 dB mean Sum Rate: 9.364624271017835
+Validation mean over SNR points (for best checkpoint): 5.090497394183453
+Epoch number: 26
+The Sum Rate in this Epoch is : 3.5251596
+Validation SNR -10 dB mean Sum Rate: 1.6948782453102382
+Validation SNR -5 dB mean Sum Rate: 3.5894584324382564
+Validation SNR 0 dB mean Sum Rate: 6.436010525963835
+Validation SNR 5 dB mean Sum Rate: 9.258234928127488
+Validation mean over SNR points (for best checkpoint): 5.244645532959954
+Epoch number: 27
+The Sum Rate in this Epoch is : 3.6423385
+Validation SNR -10 dB mean Sum Rate: 1.7704704603324308
+Validation SNR -5 dB mean Sum Rate: 3.523170108504318
+Validation SNR 0 dB mean Sum Rate: 6.20839038877727
+Validation SNR 5 dB mean Sum Rate: 8.926356522506278
+Validation mean over SNR points (for best checkpoint): 5.107096870030074
+Epoch number: 28
+The Sum Rate in this Epoch is : 3.5314953
+Validation SNR -10 dB mean Sum Rate: 1.7843767947709757
+Validation SNR -5 dB mean Sum Rate: 3.4977191051295464
+Validation SNR 0 dB mean Sum Rate: 6.4344940891749385
+Validation SNR 5 dB mean Sum Rate: 9.359809270517745
+Validation mean over SNR points (for best checkpoint): 5.2690998148983015
+Epoch number: 29
+The Sum Rate in this Epoch is : 3.650118
+Validation SNR -10 dB mean Sum Rate: 1.9753196716409747
+Validation SNR -5 dB mean Sum Rate: 3.4105103282013736
+Validation SNR 0 dB mean Sum Rate: 5.4861168650760215
+Validation SNR 5 dB mean Sum Rate: 8.872468211242781
+Validation mean over SNR points (for best checkpoint): 4.9361037690402885
+Epoch number: 30
+The Sum Rate in this Epoch is : 3.4421282
+Validation SNR -10 dB mean Sum Rate: 1.7487546509419427
+Validation SNR -5 dB mean Sum Rate: 3.7572227438270636
+Validation SNR 0 dB mean Sum Rate: 6.266385065442757
+Validation SNR 5 dB mean Sum Rate: 8.841395220234658
+Validation mean over SNR points (for best checkpoint): 5.153439420111605
+Epoch number: 31
+The Sum Rate in this Epoch is : 3.5654752
+Validation SNR -10 dB mean Sum Rate: 1.830167272305049
+Validation SNR -5 dB mean Sum Rate: 3.589298681111921
+Validation SNR 0 dB mean Sum Rate: 6.1922222928223745
+Validation SNR 5 dB mean Sum Rate: 9.074741879126567
+Validation mean over SNR points (for best checkpoint): 5.171607531341477
+Epoch number: 32
+The Sum Rate in this Epoch is : 3.8094177
+Validation SNR -10 dB mean Sum Rate: 1.8157922994303999
+Validation SNR -5 dB mean Sum Rate: 3.6340717043701813
+Validation SNR 0 dB mean Sum Rate: 6.474596066205507
+Validation SNR 5 dB mean Sum Rate: 8.55281237539906
+Validation mean over SNR points (for best checkpoint): 5.119318111351287
+Epoch number: 33
+The Sum Rate in this Epoch is : 3.7003183
+Validation SNR -10 dB mean Sum Rate: 1.8074526781864733
+Validation SNR -5 dB mean Sum Rate: 3.757098720275984
+Validation SNR 0 dB mean Sum Rate: 6.217436543655033
+Validation SNR 5 dB mean Sum Rate: 7.965344276853725
+Validation mean over SNR points (for best checkpoint): 4.936833054742804
+Epoch number: 34
+The Sum Rate in this Epoch is : 3.5231512
+Validation SNR -10 dB mean Sum Rate: 1.895504888095563
+Validation SNR -5 dB mean Sum Rate: 3.79427955420872
+Validation SNR 0 dB mean Sum Rate: 6.2378087018246875
+Validation SNR 5 dB mean Sum Rate: 8.790105629152723
+Validation mean over SNR points (for best checkpoint): 5.179424693320423
+Epoch number: 35
+The Sum Rate in this Epoch is : 3.641206
+Validation SNR -10 dB mean Sum Rate: 1.8788891360795972
+Validation SNR -5 dB mean Sum Rate: 3.9589690606363774
+Validation SNR 0 dB mean Sum Rate: 6.324130894063927
+Validation SNR 5 dB mean Sum Rate: 9.033526807009698
+Validation mean over SNR points (for best checkpoint): 5.298878974447399
+Epoch number: 36
+The Sum Rate in this Epoch is : 3.6032171
+Validation SNR -10 dB mean Sum Rate: 1.7465536237321413
+Validation SNR -5 dB mean Sum Rate: 3.4455958469127865
+Validation SNR 0 dB mean Sum Rate: 5.872789188168582
+Validation SNR 5 dB mean Sum Rate: 9.628964600769866
+Validation mean over SNR points (for best checkpoint): 5.173475814895844
+Epoch number: 37
+The Sum Rate in this Epoch is : 3.7200446
+Validation SNR -10 dB mean Sum Rate: 1.9120354480064958
+Validation SNR -5 dB mean Sum Rate: 3.634894228688867
+Validation SNR 0 dB mean Sum Rate: 5.89925765919768
+Validation SNR 5 dB mean Sum Rate: 8.320470607538052
+Validation mean over SNR points (for best checkpoint): 4.941664485857774
+Epoch number: 38
+The Sum Rate in this Epoch is : 3.7311883
+Validation SNR -10 dB mean Sum Rate: 1.7602168027088017
+Validation SNR -5 dB mean Sum Rate: 3.7192114775923537
+Validation SNR 0 dB mean Sum Rate: 6.336241016344866
+Validation SNR 5 dB mean Sum Rate: 8.434821687410858
+Validation mean over SNR points (for best checkpoint): 5.06262274601422
+Epoch number: 39
+The Sum Rate in this Epoch is : 3.5455596
+Validation SNR -10 dB mean Sum Rate: 1.8161182698328424
+Validation SNR -5 dB mean Sum Rate: 3.5319537022071152
+Validation SNR 0 dB mean Sum Rate: 6.619786503502577
+Validation SNR 5 dB mean Sum Rate: 8.572026938448833
+Validation mean over SNR points (for best checkpoint): 5.134971353497842
+Epoch number: 40
+The Sum Rate in this Epoch is : 3.6840405
+Validation SNR -10 dB mean Sum Rate: 1.7968869053086407
+Validation SNR -5 dB mean Sum Rate: 3.545757679166409
+Validation SNR 0 dB mean Sum Rate: 6.1146658051846074
+Validation SNR 5 dB mean Sum Rate: 8.26839258091915
+Validation mean over SNR points (for best checkpoint): 4.931425742644702
+Epoch number: 41
+The Sum Rate in this Epoch is : 3.6739502
+Validation SNR -10 dB mean Sum Rate: 1.8977867497856593
+Validation SNR -5 dB mean Sum Rate: 3.9089371521183396
+Validation SNR 0 dB mean Sum Rate: 6.058643856851845
+Validation SNR 5 dB mean Sum Rate: 7.786701452859615
+Validation mean over SNR points (for best checkpoint): 4.913017302903865
+Epoch number: 42
+The Sum Rate in this Epoch is : 3.5171556
+Validation SNR -10 dB mean Sum Rate: 1.7301760589975221
+Validation SNR -5 dB mean Sum Rate: 4.027770439256611
+Validation SNR 0 dB mean Sum Rate: 6.429671068448411
+Validation SNR 5 dB mean Sum Rate: 8.58916588332053
+Validation mean over SNR points (for best checkpoint): 5.194195862505769
+Epoch number: 43
+The Sum Rate in this Epoch is : 3.7846844
