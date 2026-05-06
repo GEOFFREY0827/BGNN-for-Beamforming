@@ -23,7 +23,8 @@ device_num = device_num_get()
 RUN_TAG = 'Baseline'
 USER_RANGE = (2, 8)
 RF_RANGE = (3, 8)
-NUM_VAL_BATCHES = 40
+# 每个验证 SNR 上使用的 mini-batch 数；增大可降低验证估计方差，每 epoch 验证耗时近似线性增加
+NUM_VAL_BATCHES = 100
 SAVE_BEST_VAL = True
 # 验证指标连续若干 epoch 无严格提升则停止；None 表示不早停
 EARLY_STOP_PATIENCE = 20
